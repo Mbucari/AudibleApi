@@ -19,9 +19,7 @@ public class HttpClientSharer : IHttpClientSharer
 		{
 			// AllowAutoRedirect = false needed for DownloadAaxWorkaroundAsync and seems to do no harm anywhere else
 			AllowAutoRedirect = false,
-			AutomaticDecompression =
-				DecompressionMethods.GZip |
-				DecompressionMethods.Deflate
+			AutomaticDecompression = DecompressionMethods.All
 		};
 		_sharedMessageHandler = handler;
 	}
