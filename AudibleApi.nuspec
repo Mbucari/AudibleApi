@@ -16,14 +16,14 @@
 		     AudibleApi.Common's Dinah.Core reference. 10.2.2 is the floor for Dinah.Core.Security.SecretString,
 		     which the token types now hold their values in. -->
 		<dependencies>
-			<group targetFramework="net10.0">
-				<dependency id="Dinah.Core" version="11.0.1.1" />
+			<group targetFramework="net11.0">
+				<dependency id="Dinah.Core" version="[11.1.0,12.0.0)" />
 			</group>
 		</dependencies>
 	</metadata>
 	<files>
-		<file src="AudibleApi\bin\Release\net10.0\AudibleApi.dll" target="lib\net10.0\" />
-		<file src="AudibleApi\bin\Release\net10.0\AudibleApi.Common.dll" target="lib\net10.0\" />
+		<file src="AudibleApi\bin\Release\net11.0\AudibleApi.dll" target="lib\net11.0\" />
+		<file src="AudibleApi\bin\Release\net11.0\AudibleApi.Common.dll" target="lib\net11.0\" />
 		
 		<file src="README.md" target="docs\" />
 		<file src="LICENSE" target="lic" />
