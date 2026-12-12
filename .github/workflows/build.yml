@@ -21,7 +21,7 @@ on:
 
 env:
   DOTNET_CONFIGURATION: 'Release'
-  DOTNET_VERSION: '10.x'
+  DOTNET_VERSION: '11.x'
   NUGET_SOURCE: 'https://api.nuget.org/v3/index.json'
 
 jobs:
@@ -77,7 +77,7 @@ jobs:
         uses: NuGet/login@v1
         id: login
         with:
-          user: rmcrackan
+          user: mbucari1
 
       - name: Publish nupkg
         if: github.event_name == 'push'

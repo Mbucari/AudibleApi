@@ -30,7 +30,7 @@ public partial class ApiUnauthenticated
 	/// </summary>
 	protected Locale StoreLocale { get; }
 
-	protected IHttpClientActions Client
+	public IHttpClientActions Client
 		=> Sharer.GetSharedHttpClient(StoreLocale.AudibleApiUri());
 
 	public ApiUnauthenticated(Locale locale)
