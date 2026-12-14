@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+	<TargetFrameworks>net11.0;net10.0</TargetFrameworks>
 	<Nullable>enable</Nullable>
-    <Version>14.2.0.0</Version>
+    <Version>14.2.1-r1</Version>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>
       $(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb
     </AllowedOutputExtensionsInPackageBuildOutputFolder>
@@ -14,10 +14,6 @@
 	<NeutralLanguage>en</NeutralLanguage>
 	<NoWarn>$(NoWarn);CS0168</NoWarn>
   </PropertyGroup>
-
-  <ItemGroup>
-	  <PackageReference Include="Microsoft.SourceLink.GitHub" Version="[11.0.101,12.0.0)" PrivateAssets="All" />
-  </ItemGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 		<DebugType>embedded</DebugType>

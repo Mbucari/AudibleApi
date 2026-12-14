@@ -24,15 +24,16 @@ public class Dependencies
 		var referenced = PackageReferenceVersion(
 			Path.Combine(repoRoot, "AudibleApi.Common", "AudibleApi.Common.csproj"),
 			"Dinah.Core");
-		var declared = NuspecDependencyVersion(
+		var declared = NuspecDependencyVersions(
 			Path.Combine(repoRoot, "AudibleApi.nuspec"),
 			"Dinah.Core");
 
-		Assert.AreEqual(
-			referenced,
-			declared,
+		Assert.IsNotEmpty(declared, "AudibleApi.nuspec does not declare a dependency on Dinah.Core, but the code builds against it.");
+		Assert.IsTrue(
+			declared.All(v => v == referenced),
 			"AudibleApi.nuspec declares a different Dinah.Core than AudibleApi.Common references. The nuspec is "
 			+ "what gets packed, so the published package would tell consumers the wrong floor.");
+		
 	}
 
 	/// <summary>
@@ -85,12 +86,12 @@ public class Dependencies
 			.Select(e => (id: e.Attribute("Include")?.Value ?? "", version: e.Attribute("Version")?.Value))
 			.Where(r => r.id.Length > 0);
 
-	private static string NuspecDependencyVersion(string nuspec, string id)
+	private static string[] NuspecDependencyVersions(string nuspec, string id)
 		=> NuspecDependencies(nuspec)
 			.Where(d => id.Equals(d.id, StringComparison.OrdinalIgnoreCase))
 			.Select(d => d.version)
-			.SingleOrDefault()
-			?? throw new AssertFailedException($"AudibleApi.nuspec declares no dependency on {id}.");
+			.OfType<string>()
+			.ToArray();
 
 	/// <summary>
 	/// Only <c>&lt;metadata&gt;</c> counts. The file has carried a dependencies block outside it before, which
